@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Адаптивна сторінка — форматування тексту (JS)</title>
+  <style>
+
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --text:#111827;
+      --accent:#2563eb;
+      --muted:#6b7280;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#eef2ff);
+      color:var(--text);
+      line-height:1.5;
+      padding:24px;
+    }
+
+    .container{
+      max-width:1000px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:20px;
+      align-items:start;
+    }
+
+    header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    header h1{font-size:1.25rem;margin:0}
+    header p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+    }
+
+    main.article h2{margin-top:0}
+    .meta{font-size:0.9rem;color:var(--muted);margin-bottom:8px}
+
+    .demo p{margin:0 0 12px}
+    blockquote{margin:12px 0;padding:12px 16px;border-left:4px solid var(--accent);background:#fbfdff;border-radius:8px}
+    q{quotes:"«" "»" '“' '”'}
+
+    abbr[title]{text-decoration:underline dotted;cursor:help}
+    address{font-style:normal;background:#fffaf0;padding:8px;border-radius:8px}
+
+    .kbd{background:#111827;color:white;padding:2px 6px;border-radius:6px;font-size:0.85rem}
+
+    aside.features{position:sticky;top:28px;height:fit-content}
+    .feature{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+    .feature label{font-weight:600}
+    .row{display:flex;gap:8px;align-items:center}
+
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr;}
+      aside.features{position:static}
+    }
+
+    @media (prefers-color-scheme:dark){
+      :root{--bg:#0b1220;--card:#071022;--text:#e6eef8;--muted:#9aa7bd}
+      body{background:linear-gradient(180deg,#021026,#071022)}
+    }
+
+    footer{margin-top:18px;font-size:0.9rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card article">
+      <header>
+        <div>
+          <h1>Адаптивна сторінка — форматування тексту</h1>
+          <p class="meta">Приклад використання: <abbr title="HTML — HyperText Markup Language">HTML</abbr>, теги &lt;q&gt;, &lt;blockquote&gt;, &lt;abbr&gt;, &lt;address&gt;, &lt;cite&gt;, &lt;bdo&gt;, та базовий JS</p>
+        </div>
+      </header>
+
+      <section class="demo">
+        <h2>Короткі цитати (&lt;q&gt;)</h2>
+        <p>Тег <code>&lt;q&gt;</code> використовується для коротких вбудованих цитат. Наприклад: <q>Це коротка цитата всередині тексту</q>, — от так.</p>
+
+        <h2>Виділена цитата (&lt;blockquote&gt;)</h2>
+        <blockquote>
+          <p>Цей блок ілюструє використання тега <code>&lt;blockquote&gt;</code> для довших цитат або цитування абзаців з інших джерел.</p>
+          <footer>— Джерело: <cite>Псевдо-щоденник веб-розробника</cite></footer>
+        </blockquote>
+
+        <h2>Скорочення та абревіатури (&lt;abbr&gt;)</h2>
+        <p>Ви можете навести повний варіант у атрибуті <code>title</code>: <abbr title="Каскадні таблиці стилів">CSS</abbr>, <abbr title="Документ обміну даними">XML</abbr>.</p>
+
+        <h2>Контактна інформація (&lt;address&gt;)</h2>
+        <address>
+          Компанія: Веб-Студія «Приклад»<br>
+          Email: <a href="mailto:info@example.com">info@example.com</a><br>
+          Адреса: вул. Прикладна, 10, Київ
+        </address>
+
+        <h2>Відсилання джерела (&lt;cite&gt;)</h2>
+        <p>Коли посилаєтеся на твір або публікацію — вживайте <code>&lt;cite&gt;</code>, наприклад: <cite>Web Design Patterns, 2024</cite>.</p>
+
+        <h2>Зміна напрямку тексту (&lt;bdo&gt;)</h2>
+        <p>Тег <code>&lt;bdo&gt;</code> («bi-directional override») дозволяє змінювати напрямок тексту. Корисно для вставки текстів іншою мовою або для тестів:</p>
+        <p>Звичайний: <bdo dir="ltr">left to right</bdo> — або <bdo dir="rtl">right to left</bdo>.</p>
+
+        <h2>Приклад форми та JavaScript</h2>
+        <p>Нижче є простий інтерактив: змінюйте розмір шрифту та режим (контраст/звичай) за допомогою контролів у бічній панелі.</p>
+      </section>
+
+      <footer>
+        Порада: відкрийте цю сторінку на мобільному пристрої або змініть ширину вікна браузера, щоб побачити адаптивну поведінку.
+      </footer>
+    </div>
+
+    <aside class="card features">
+      <div class="feature">
+        <label for="fontsize">Розмір шрифту</label>
+        <div class="row">
+          <button id="dec" class="kbd">A-</button>
+          <input id="fontsize" type="range" min="14" max="22" value="16" />
+          <button id="inc" class="kbd">A+</button>
+        </div>
+      </div>
+
+      <div class="feature">
+        <label for="contrast">Режим</label>
+        <div class="row">
+          <select id="contrast">
+            <option value="normal">Стандартний</option>
+            <option value="high">Високий контраст</option>
+            <option value="sepia">Сепія</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="feature">
+        <label>Швидкі підказки</label>
+        <ul style="margin:0;padding-left:18px;color:var(--muted)">
+          <li>Тег <code>&lt;q&gt;</code> — для коротких цитат.</li>
+          <li>Тег <code>&lt;blockquote&gt;</code> — для великих цитат з джерелом.</li>
+          <li>Тег <code>&lt;abbr&gt;</code> — забезпечує підказку (title).</li>
+          <li>Тег <code>&lt;address&gt;</code> — семантичний блок контактів.</li>
+        </ul>
+      </div>
+
+      <div class="feature">
+        <label>Швидкі дії</label>
+        <div class="row">
+          <button id="reset" class="kbd">Скинути</button>
+          <button id="demoQuote" class="kbd">Показати цитату</button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <script>
+
+    const root = document.documentElement;
+    const fontsizeInput = document.getElementById('fontsize');
+    const dec = document.getElementById('dec');
+    const inc = document.getElementById('inc');
+    const contrast = document.getElementById('contrast');
+    const reset = document.getElementById('reset');
+    const demoQuote = document.getElementById('demoQuote');
+
+    function applyFontSize(px){
+      document.body.style.fontSize = px + 'px';
+    }
+    applyFontSize(fontsizeInput.value);
+
+    fontsizeInput.addEventListener('input', e => applyFontSize(e.target.value));
+    dec.addEventListener('click', ()=> { fontsizeInput.stepDown(); applyFontSize(fontsizeInput.value); });
+    inc.addEventListener('click', ()=> { fontsizeInput.stepUp(); applyFontSize(fontsizeInput.value); });
+
+    contrast.addEventListener('change', e => {
+      const mode = e.target.value;
+ 
+      if(mode === 'high'){
+        root.style.setProperty('--bg','#ffffff');
+        root.style.setProperty('--card','#000000');
+        root.style.setProperty('--text','#ffffff');
+        root.style.setProperty('--muted','#cbd5e1');
+        root.style.setProperty('--accent','#ffcc00');
+      } else if(mode === 'sepia'){
+        root.style.setProperty('--bg','#f4ecd8');
+        root.style.setProperty('--card','#fffaf0');
+        root.style.setProperty('--text','#3b2f2f');
+        root.style.setProperty('--muted','#6b5848');
+        root.style.setProperty('--accent','#8b5e3c');
+      } else {
+
+        root.style.removeProperty('--bg');
+        root.style.removeProperty('--card');
+        root.style.removeProperty('--text');
+        root.style.removeProperty('--muted');
+        root.style.removeProperty('--accent');
+      }
+    });
+
+    reset.addEventListener('click', ()=>{
+      fontsizeInput.value = 16; applyFontSize(16);
+      contrast.value = 'normal';
+      contrast.dispatchEvent(new Event('change'));
+    });
+
+    demoQuote.addEventListener('click', ()=>{
+
+      const bq = document.querySelector('blockquote');
+      bq.animate([
+        { boxShadow: '0 6px 18px rgba(16,24,40,0.06)' },
+        { boxShadow: '0 12px 28px rgba(37,99,235,0.25)' },
+        { boxShadow: '0 6px 18px rgba(16,24,40,0.06)' }
+      ],{duration:900,iterations:1});
+    });
+
+    (function(){
+      function check(){
+        if(window.innerWidth < 520){
+          document.querySelector('aside.features').style.display = 'none';
+        } else {
+          document.querySelector('aside.features').style.display = '';
+        }
+      }
+      window.addEventListener('resize', check); check();
+    })();
+  </script>
+</body>
+</html>
